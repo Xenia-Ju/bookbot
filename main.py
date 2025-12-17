@@ -1,4 +1,4 @@
-from stats import do_count_words, do_count_letters
+from stats import do_count_words, do_count_letters, sort_by_count
 
 
 def get_book_text(path):
@@ -6,13 +6,28 @@ def get_book_text(path):
         return f.read()
 
 
-def main():
-    content = get_book_text("books/frankenstein.txt")
+def main(book_link):
+    content = get_book_text(book_link)
     num_words = do_count_words(content)
+    num_letters = do_count_letters(content)
+
+    print("============ BOOKBOT ============")
+    print("Analyzing book found at " + book_link)
+    print("----------- Word Count ----------")
     print(f"Found {num_words} total words")
-    num_letters =  do_count_letters(content)
-    print(num_letters)
+    print("--------- Character Count -------")
+    
+    print(sort_by_count(num_letters))
 
+    sorted_letters = sort_by_count(num_letters)
 
-main()
+    for line in sorted_letters:
+        if not line["key"].isalpha():
+            continue
+        print(line["key"] + ": " + str(line["value"]))
+
+    print("--------- Character Count -------")
+
+book_link = "books/frankenstein.txt"
+main(book_link)
 
