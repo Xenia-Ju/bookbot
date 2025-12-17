@@ -1,3 +1,4 @@
+import sys
 from stats import do_count_words, do_count_letters, sort_by_count
 
 
@@ -17,8 +18,6 @@ def main(book_link):
     print(f"Found {num_words} total words")
     print("--------- Character Count -------")
     
-    print(sort_by_count(num_letters))
-
     sorted_letters = sort_by_count(num_letters)
 
     for line in sorted_letters:
@@ -28,6 +27,15 @@ def main(book_link):
 
     print("--------- Character Count -------")
 
-book_link = "books/frankenstein.txt"
-main(book_link)
+
+
+# book_link = "books/frankenstein.txt"
+
+if len(sys.argv) != 2:
+    print("Usage: python3 main.py <path_to_book>")
+    sys.exit(1)
+else:
+    book_link = sys.argv[1]
+
+    main(book_link)
 
